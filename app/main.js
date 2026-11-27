@@ -9,6 +9,7 @@ import { board, detailPage, missingPage } from './views.js';
 
 const root = document.getElementById('app');
 const DEFAULTS = { q: '', cat: 'All', store: 'All', min: 0, grade: 'all', sort: 'grade' };
+let restoreSearchFocus = false;
 
 function stateFromHash() {
   const hash = location.hash || '#/';
@@ -26,6 +27,7 @@ function render() {
   const hash = location.hash || '#/';
   const dealMatch = hash.match(/^#\/deal\/([^?]+)/);
   if (dealMatch) {
+    restoreSearchFocus = false;
     const deal = deals.find((d) => d.id === decodeURIComponent(dealMatch[1]));
     root.innerHTML = deal ? detailPage(deal) : missingPage();
     window.scrollTo(0, 0);
@@ -44,11 +46,17 @@ function wireControls(state) {
   const search = form.querySelector('input[name="q"]');
   search.addEventListener('input', () => {
     clearTimeout(search._timer);
-    search._timer = setTimeout(() => writeState(form, state), 250);
+    search._timer = setTimeout(() => {
+      restoreSearchFocus = true;
+      writeState(form, state);
+    }, 250);
   });
-  search.focus();
-  const pos = search.value.length;
-  search.setSelectionRange(pos, pos);
+  if (restoreSearchFocus) {
+    restoreSearchFocus = false;
+    search.focus();
+    const pos = search.value.length;
+    search.setSelectionRange(pos, pos);
+  }
 }
 
 function writeState(form, state) {
