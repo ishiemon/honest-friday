@@ -55,3 +55,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 `main.ts` copies `app/` and `screenshots/` to the output folder and
 writes `dossier.json` with the vendored make.fun library in `vendor/`.
+
+## About this repository
+
+This repository is an entry for a [make.fun](https://make.fun) competition. make.fun is a contest platform where participants build software with AI assistance and compete on the quality of the result. The code here was produced as a contest submission, with AI tools used as part of the process.
